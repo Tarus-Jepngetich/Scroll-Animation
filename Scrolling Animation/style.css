@@ -1,0 +1,39 @@
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  margin: 0; 
+  overflow-x: hidden; 
+  background: #380202; 
+  color: #fff; }
+.box {
+  background-color: #431212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75%;          /* 3/4 of the parent width */
+  height: 65%;       /* keep a nice tall ratio for images */
+  margin: 16px 0;
+  border-radius: 10px;
+  box-shadow: 2px 4px 5px rgba(0,0,0,0.6);
+  overflow: hidden;    /* clip overflowing image */
+  transform: translateX(200%);
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+.box:nth-of-type(even) {
+  transform: translateX(-200%);
+}
+
+.box.show {
+  transform: translateX(0);
+}
+
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* makes the image fill while keeping proportions */
+  display: block;
+}
